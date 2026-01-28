@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Student Management</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            background: linear-gradient(135deg, #0f172a 0%, #1d4ed8 50%, #38bdf8 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1080px;
+            background: rgba(255, 255, 255, 0.98);
+            border-radius: 18px;
+            box-shadow: 0 24px 60px rgba(15, 23, 42, 0.45);
+            padding: 24px 28px 28px;
+            backdrop-filter: blur(10px);
+        }
+
+        h1 {
+            margin: 0;
+            font-size: 26px;
+            font-weight: 700;
+            color: #0f172a;
+        }
+
+        .subtitle {
+            margin-top: 4px;
+            margin-bottom: 18px;
+            font-size: 13px;
+            color: #6b7280;
+        }
+
+        .toolbar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 16px;
+            padding: 10px 12px;
+            border-radius: 999px;
+            background: linear-gradient(90deg, rgba(59,130,246,0.12), rgba(236,72,153,0.12));
+        }
+
+        label {
+            font-size: 14px;
+            font-weight: 600;
+            color: #1d4ed8;
+        }
+
+        input[type="text"],
+        input[type="number"],
+        input[type="email"] {
+            padding: 8px 10px;
+            border-radius: 999px;
+            border: 1px solid #d1d5db;
+            font-size: 14px;
+            min-width: 140px;
+            transition: border-color 0.15s, box-shadow 0.15s, background-color 0.15s;
+            background-color: #f9fafb;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #2563eb;
+            box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.18);
+            background-color: #ffffff;
+        }
+
+        button {
+            padding: 8px 14px;
+            border-radius: 999px;
+            border: none;
+            font-size: 14px;
+            cursor: pointer;
+            font-weight: 500;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+            transition: background-color 0.15s, transform 0.05s, box-shadow 0.15s, color 0.15s;
+        }
+
+        button:active {
+            transform: translateY(1px) scale(0.99);
+            box-shadow: none;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #2563eb, #4f46e5);
+            color: #ffffff;
+            box-shadow: 0 10px 25px rgba(37, 99, 235, 0.4);
+        }
+
+        .btn-primary:hover {
+            background: linear-gradient(135deg, #1d4ed8, #4338ca);
+        }
+
+        .btn-outline {
+            background: #ffffff;
+            color: #1d4ed8;
+            border: 1px solid #cbd5f5;
+        }
+
+        .btn-outline:hover {
+            background: #eff6ff;
+        }
+
+        .btn-ghost {
+            background: transparent;
+            color: #ec4899;
+        }
+
+        .btn-ghost:hover {
+            background: rgba(236,72,153,0.08);
+        }
+
+        .btn-danger {
+            background: #ef4444;
+            color: #ffffff;
+            box-shadow: 0 6px 18px rgba(248, 113, 113, 0.5);
+        }
+
+        .btn-danger:hover {
+            background: #dc2626;
+        }
+
+        form {
+            margin-top: 10px;
+            padding: 14px 16px 16px;
+            border-radius: 14px;
+            background: #f9fafb;
+            border: 1px solid #e5e7eb;
+        }
+
+        form h3 {
+            margin: 0 0 8px;
+            font-size: 15px;
+            font-weight: 600;
+            color: #111827;
+        }
+
+        .form-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+
+        .form-actions {
+            display: flex;
+            gap: 8px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            border-radius: 14px;
+            overflow: hidden;
+            background: #ffffff;
+        }
+
+        th, td {
+            padding: 10px 12px;
+            text-align: left;
+            font-size: 14px;
+        }
+
+        th {
+            background: linear-gradient(135deg, #eff6ff, #e0f2fe 40%, #fce7f3);
+            font-weight: 600;
+            color: #1f2937;
+            border-bottom: 1px solid #dbeafe;
+        }
+
+        tbody tr:nth-child(even) {
+            background: #f9fafb;
+        }
+
+        tbody tr:nth-child(odd) {
+            background: #fdf2ff;
+        }
+
+        tbody tr:hover {
+            background: #e0ecff;
+        }
+
+        .actions {
+            white-space: nowrap;
+        }
+
+        .actions button {
+            margin-right: 4px;
+            padding-inline: 10px;
+            font-size: 13px;
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding: 16px;
+            }
+
+            .container {
+                padding: 18px 16px 22px;
+                border-radius: 14px;
+            }
+
+            table {
+                font-size: 13px;
+            }
+
+            th, td {
+                padding: 8px 8px;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>Quản lý sinh viên</h1>
+
+    <div class="toolbar">
+        <label for="searchName">Tìm kiếm theo tên:</label>
+        <input type="text" id="searchName" placeholder="Nhập tên sinh viên...">
+        <button class="btn-primary" onclick="searchStudents()">Tìm kiếm</button>
+        <button class="btn-outline" onclick="loadStudents()">Tải tất cả</button>
+    </div>
+
+    <form id="studentForm" onsubmit="saveStudent(event)">
+        <h3>Thêm / Cập nhật sinh viên</h3>
+        <input type="hidden" id="studentId">
+        <div class="form-row">
+            <input type="text" id="name" placeholder="Tên" required>
+            <input type="number" id="age" placeholder="Tuổi" min="1">
+            <input type="email" id="email" placeholder="Email">
+        </div>
+        <div class="form-actions">
+            <button type="submit" class="btn-primary">Lưu</button>
+            <button type="button" class="btn-ghost" onclick="resetForm()">Hủy</button>
+        </div>
+    </form>
+
+    <table>
+    <thead>
+    <tr>
+        <th>ID</th>
+        <th>Tên</th>
+        <th>Tuổi</th>
+        <th>Email</th>
+        <th>Hành động</th>
+    </tr>
+    </thead>
+    <tbody id="studentTableBody">
+    </tbody>
+    </table>
+
+</div>
+
+<script>
+    const API_BASE = '/api/students';
+
+    async function loadStudents() {
+        const res = await fetch(API_BASE);
+        const data = await res.json();
+        renderTable(data);
+    }
+
+    async function searchStudents() {
+        const name = document.getElementById('searchName').value;
+        if (!name) {
+            return loadStudents();
+        }
+        const res = await fetch(API_BASE + '/search?name=' + encodeURIComponent(name));
+        const data = await res.json();
+        renderTable(data);
+    }
+
+    function renderTable(students) {
+        const tbody = document.getElementById('studentTableBody');
+        tbody.innerHTML = '';
+        students.forEach(s => {
+            const tr = document.createElement('tr');
+            tr.innerHTML = `
+                <td>${s.id}</td>
+                <td>${s.name || ''}</td>
+                <td>${s.age || ''}</td>
+                <td>${s.email || ''}</td>
+                <td class="actions">
+                    <button onclick="editStudent(${s.id})">Sửa</button>
+                    <button onclick="deleteStudent(${s.id})">Xóa</button>
+                </td>
+            `;
+            tbody.appendChild(tr);
+        });
+    }
+
+    async function saveStudent(event) {
+        event.preventDefault();
+        const id = document.getElementById('studentId').value;
+        const student = {
+            name: document.getElementById('name').value,
+            age: document.getElementById('age').value ? parseInt(document.getElementById('age').value) : null,
+            email: document.getElementById('email').value
+        };
+
+        let url = API_BASE;
+        if (id) {
+            url += '/update/' + id;
+        }
+
+        await fetch(url, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(student)
+        });
+
+        resetForm();
+        loadStudents();
+    }
+
+    async function editStudent(id) {
+        const res = await fetch(API_BASE + '/' + id);
+        if (!res.ok) return;
+        const s = await res.json();
+        document.getElementById('studentId').value = s.id;
+        document.getElementById('name').value = s.name || '';
+        document.getElementById('age').value = s.age || '';
+        document.getElementById('email').value = s.email || '';
+    }
+
+    async function deleteStudent(id) {
+        await fetch(API_BASE + '/delete/' + id, {
+            method: 'POST'
+        });
+        loadStudents();
+    }
+
+    function resetForm() {
+        document.getElementById('studentId').value = '';
+        document.getElementById('name').value = '';
+        document.getElementById('age').value = '';
+        document.getElementById('email').value = '';
+    }
+
+    // load all when page opens
+    loadStudents();
+</script>
+</body>
+</html>
+
